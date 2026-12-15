@@ -227,6 +227,11 @@ pub async fn download_and_launch_windows_installer<F>(
 where
   F: FnMut(f64, String),
 {
+  // AMAN: unduh & jalankan installer update juga dimatikan total
+  let _ = (download_url, expected_size);
+  let _ = &mut on_progress;
+  return Err("Auto-update dimatikan di build aman ini.".into());
+  #[allow(unreachable_code)]
   let out_path = std::env::temp_dir().join(format!("Muse-Switcher-Update-{}.exe", now_ms()));
   let mut last_err = String::from("下载更新包失败");
   let mut downloaded_ok = false;
