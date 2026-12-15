@@ -166,6 +166,16 @@ pub fn normalize_relay_base_url(raw: &str) -> Option<(String, String)> {
 }
 
 pub async fn test_relay_endpoint(raw_url: &str) -> Value {
+  // AMAN: relay dimatikan, tes endpoint pun tidak menghubungi server mana pun
+  let _ = raw_url;
+  return json!({
+    "ok": false,
+    "normalizedUrl": "",
+    "summary": "Relay HP dimatikan di build aman ini",
+    "hint": "",
+    "steps": []
+  });
+  #[allow(unreachable_code)]
   let mut steps: Vec<Value> = Vec::new();
   let Some((ws_base, http_base)) = normalize_relay_base_url(raw_url) else {
     steps.push(json!({
