@@ -337,6 +337,10 @@ pub async fn test_relay_endpoint(raw_url: &str) -> Value {
 }
 
 pub fn apply_relay_config(mgr: Arc<AppManager>, app: AppHandle, cfg: RelayConfig) {
+  // AMAN: relay dimatikan permanen, tidak membuka server LAN/remote
+  let _ = (mgr, app, cfg);
+  return;
+  #[allow(unreachable_code)]
   let gen = RELAY_GEN.fetch_add(1, Ordering::SeqCst) + 1;
   tauri::async_runtime::spawn(async move {
     let mut initial = RelayState::idle(cfg.port);
