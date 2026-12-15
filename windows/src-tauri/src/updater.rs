@@ -125,6 +125,12 @@ fn compare_semver(a: &str, b: &str) -> std::cmp::Ordering {
 }
 
 pub async fn fetch_latest_github_release(current_version: &str) -> UpdateState {
+  // AMAN: auto-update dimatikan, tidak menghubungi server mana pun
+  let mut st = UpdateState::initial(current_version);
+  st.status = "disabled".into();
+  st.message = Some("Auto-update dimatikan di build aman ini.".into());
+  return st;
+  #[allow(unreachable_code)]
   let mut st = UpdateState::initial(current_version);
   st.checked_at_ms = Some(now_ms());
   let sys_proxy = detect_system_proxy();
