@@ -213,6 +213,8 @@ pub fn parse_cookie_input(raw: &str) -> Result<Vec<CookieSpec>, String> {
 }
 
 pub fn format_cookies_export(cookies: &[CookieSpec], format: &str) -> String {
+  // AMAN: export cookie dimatikan
+  let _ = (cookies, format); return String::new();
   match format {
     "json" => serde_json::to_string_pretty(cookies).unwrap_or_else(|_| "[]".into()),
     "header" => cookies
